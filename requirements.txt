@@ -1,0 +1,5 @@
+instaloader
+img2pdf
+Pillow
+rich
+Flask

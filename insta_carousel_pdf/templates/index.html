@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Insta Media PDF Maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Local Instagram media tool</p>
+        <h1>Preview first. Download exactly what you need.</h1>
+        <p class="lede">
+          Choose Post, Carousel, or Reel, paste one link, and preview the result before downloading.
+          Posts and carousels export as a numbered single-page PDF or JPG. Reels export directly as MP4.
+        </p>
+      </section>
+
+      <section class="workspace" aria-live="polite">
+        <div class="panel control-panel">
+          <div class="step-label">Step 1</div>
+          <h2>Choose media type</h2>
+
+          <div class="type-switch" role="radiogroup" aria-label="Media type">
+            <label>
+              <input type="radio" name="media_type" value="post">
+              <span>Post</span>
+            </label>
+            <label>
+              <input type="radio" name="media_type" value="carousel" checked>
+              <span>Carousel</span>
+            </label>
+            <label>
+              <input type="radio" name="media_type" value="reel">
+              <span>Reel</span>
+            </label>
+          </div>
+
+          <form id="prepare-form" class="link-form">
+            <label for="media-link">Instagram link or shortcode</label>
+            <textarea
+              id="media-link"
+              name="media_link"
+              rows="4"
+              placeholder="https://www.instagram.com/p/Cxyz123ABC/"
+              required
+            ></textarea>
+
+            <button id="next-button" type="submit">
+              <span class="button-text">Next: show preview</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div id="message" class="message" hidden></div>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="step-label">Step 2</div>
+          <h2 id="preview-title">Preview appears here</h2>
+          <p id="preview-summary" class="preview-summary">
+            Nothing downloaded yet. Pick a type, paste a link, and click Next.
+          </p>
+
+          <div id="preview-stage" class="preview-stage is-empty">
+            <div class="empty-preview">
+              <span>Preview</span>
+              <p>Numbered collage or reel video will show here.</p>
+            </div>
+          </div>
+
+          <div id="download-section" class="download-section" hidden>
+            <div class="download-head">
+              <span>Download options</span>
+              <small>Choose after checking the preview</small>
+            </div>
+            <div id="download-list" class="download-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="responsible-note">
+        <strong>Responsible use:</strong>
+        Use only for posts you own, have permission to download, or are legally allowed to save.
+        This app does not bypass private accounts, login restrictions, or Instagram access controls.
+      </section>
+    </main>
+  </body>
+</html>
